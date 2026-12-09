@@ -1,3 +1,5 @@
+from typing import Any, overload
+
 # fmt: off
 zero2nine: str = "0123456789"
 one2zero: str = "1234567890"
@@ -24,18 +26,36 @@ rekishiteki_hiragana: list[str] = ["あ", "い", "う", "え", "お", "か", "�
 # fmt: on
 
 
-def rle(s: str) -> list[list[str | int]]:
-    # rle("aabbcbddd")  # [['a', 2], ['b', 2], ['c', 1], ['b', 1], ['d', 3]]
-    encoded: list[list[str | int]] = []
-    l = 0
+@overload
+def rle(s: str, /) -> list[list[str | int]]: ...
+@overload
+def rle(l: list[Any], /) -> list[list[Any | int]]: ...
 
-    for c in s:
-        if l == 0:
-            encoded.append([c, 1])
-            l = 1
-            continue
-        if c == encoded[-1][0]:
-            encoded[-1][1] += 1
+
+def rle(s: str | list[Any]) -> list[list[Any]]:
+    """ランレングス圧縮
+    
+    rle("aabbcbddd")
+
+    [['a', 2], ['b', 2], ['c', 1], ['b', 1], ['d', 3]]
+
+    rle([1,1,2,2,2,3])
+    
+    [[1, 2], [2, 3], [3, 1]]
+    """
+    if not s:
+        return []
+    it = iter(s)
+    cur = next(it)
+    count = 1
+    encoded: list[list[Any]] = []
+    append = encoded.append
+    for c in it:
+        if c == cur:
+            count += 1
         else:
-            encoded.append([c, 1])
+            append([cur, count])
+            cur = c
+            count = 1
+    append([cur, count])
     return encoded
