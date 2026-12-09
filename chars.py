@@ -12,7 +12,7 @@ zero2Z: str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 # ATTENTION: A: Alpha, J: Juliet
 NATO_phonetic_alphabet_ANSI: list[str] = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India", "Juliet", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa", "Quebec", "Romeo", "Sierra", "Tango", "Uniform", "Victor", "Whiskey", "X-ray", "Yankee", "Zulu"]
-# ATTENSION: A: Alfa, J: Juliett
+# ATTENTION: A: Alfa, J: Juliett
 NATO_phonetic_alphabet_ICAO: list[str] = ["Alfa", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India", "Juliett", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa", "Quebec", "Romeo", "Sierra", "Tango", "Uniform", "Victor", "Whiskey", "X-ray", "Yankee", "Zulu"]
 
 # 現代仮名遣い
