@@ -34,13 +34,13 @@ def rle(l: list[Any], /) -> list[list[Any | int]]: ...
 
 def rle(s: str | list[Any]) -> list[list[Any]]:
     """ランレングス圧縮
-    
+
     rle("aabbcbddd")
 
     [['a', 2], ['b', 2], ['c', 1], ['b', 1], ['d', 3]]
 
     rle([1,1,2,2,2,3])
-    
+
     [[1, 2], [2, 3], [3, 1]]
     """
     if not s:
@@ -59,3 +59,29 @@ def rle(s: str | list[Any]) -> list[list[Any]]:
             count = 1
     append([cur, count])
     return encoded
+
+
+def strip_matched(s1: str, s2: str) -> str:
+    """strip_matched("aabcaa", "aacdaa")
+
+    "bc"
+
+    strip_matched("caaba", "aaabb")
+
+    "caaba"
+
+    s1とs2が同じ長さの文字列でない場合ValueErrorを送出する
+    """
+    if len(s1) != len(s2):
+        raise ValueError("s1 and s2 must have the same length")
+
+    n = len(s1)
+    start = 0
+    while start < n and s1[start] == s2[start]:
+        start += 1
+
+    end = n
+    while end > start and s1[end - 1] == s2[end - 1]:
+        end -= 1
+
+    return s1[start:end]
