@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Any, overload
 
 # fmt: off
@@ -29,17 +30,17 @@ rekishiteki_hiragana: list[str] = ["あ", "い", "う", "え", "お", "か", "�
 @overload
 def rle(s: str, /) -> list[list[str | int]]: ...
 @overload
-def rle(l: list[Any], /) -> list[list[Any | int]]: ...
+def rle[T](s: Sequence[T], /) -> list[list[T | int]]: ...
 
 
-def rle(s: str | list[Any]) -> list[list[Any]]:
+def rle(s: str | Sequence[Any]) -> list[list[Any]]:
     """ランレングス圧縮
 
     rle("aabbcbddd")
 
     [['a', 2], ['b', 2], ['c', 1], ['b', 1], ['d', 3]]
 
-    rle([1,1,2,2,2,3])
+    rle([1, 1, 2, 2, 2, 3])
 
     [[1, 2], [2, 3], [3, 1]]
     """
