@@ -38,46 +38,46 @@ def get_relative(dr: int, dc: int, *args: Any) -> Any | None:
 
 
 @overload
-def get_right(N: int, matrix: list[list[Any]], row: int, col: int, /) -> Any | None: ...
+def get_right[T](N: int, matrix: list[list[T]], row: int, col: int, /) -> T | None: ...
 @overload
-def get_right(
-    height: int, width: int, matrix: list[list[Any]], row: int, col: int, /
-) -> Any | None: ...
+def get_right[T](
+    height: int, width: int, matrix: list[list[T]], row: int, col: int, /
+) -> T | None: ...
 def get_right(*args: Any) -> Any | None:
     return get_relative(0, 1, *args)
 
 
 @overload
-def get_up(N: int, matrix: list[list[Any]], row: int, col: int, /) -> Any | None: ...
+def get_up[T](N: int, matrix: list[list[T]], row: int, col: int, /) -> T | None: ...
 @overload
-def get_up(
-    height: int, width: int, matrix: list[list[Any]], row: int, col: int, /
-) -> Any | None: ...
+def get_up[T](
+    height: int, width: int, matrix: list[list[T]], row: int, col: int, /
+) -> T | None: ...
 def get_up(*args: Any) -> Any | None:
     return get_relative(-1, 0, *args)
 
 
 @overload
-def get_left(N: int, matrix: list[list[Any]], row: int, col: int, /) -> Any | None: ...
+def get_left[T](N: int, matrix: list[list[T]], row: int, col: int, /) -> T | None: ...
 @overload
-def get_left(
-    height: int, width: int, matrix: list[list[Any]], row: int, col: int, /
-) -> Any | None: ...
+def get_left[T](
+    height: int, width: int, matrix: list[list[T]], row: int, col: int, /
+) -> T | None: ...
 def get_left(*args: Any) -> Any | None:
     return get_relative(0, -1, *args)
 
 
 @overload
-def get_down(N: int, matrix: list[list[Any]], row: int, col: int, /) -> Any | None: ...
+def get_down[T](N: int, matrix: list[list[T]], row: int, col: int, /) -> T | None: ...
 @overload
-def get_down(
-    height: int, width: int, matrix: list[list[Any]], row: int, col: int, /
-) -> Any | None: ...
+def get_down[T](
+    height: int, width: int, matrix: list[list[T]], row: int, col: int, /
+) -> T | None: ...
 def get_down(*args: Any) -> Any | None:
     return get_relative(1, 0, *args)
 
 
-def slice_col(matrix: list[list[Any]], col: int) -> list[Any]:
+def slice_col[T](matrix: list[list[T]], col: int) -> list[T]:
     return [row[col] for row in matrix]
 
 
