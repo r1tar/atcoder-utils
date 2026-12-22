@@ -1,4 +1,5 @@
 from collections import defaultdict
+from collections.abc import Hashable, Sequence
 from typing import Any, overload
 
 
@@ -214,4 +215,9 @@ class UnionFind:
 
     def __str__(self):
         """各集合の内容を「根: メンバー一覧」の形式で1行ずつ並べた文字列を返す。"""
-        return '\n'.join(f'{r}: {m}' for r, m in self.all_group_members().items())
+        return "\n".join(f"{r}: {m}" for r, m in self.all_group_members().items())
+
+
+def to_ordered_set[T: Hashable](items: Sequence[T]) -> list[T]:
+    """順序を保持したまま重複を除去する。"""
+    return list(dict.fromkeys(items))
