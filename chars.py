@@ -86,3 +86,11 @@ def strip_matched(s1: str, s2: str) -> str:
         end -= 1
 
     return s1[start:end]
+
+
+def ox_to_bools(s: str) -> list[bool]:
+    """ox_to_bools("ooxox")
+
+    [True, True, False, True, False]
+    """
+    return [c == "o" for c in s]
