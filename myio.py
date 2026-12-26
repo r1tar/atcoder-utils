@@ -94,8 +94,8 @@ def print_list(l: list[Any]):
     sys.stdout.write(" ".join(map(str, l)) + "\n")
 
 
-def print_matrix(matrix: list[list[Any]]):
-    sys.stdout.write("\n".join(" ".join(map(str, row)) for row in matrix) + "\n")
+def print_matrix(matrix: list[list[Any]], sep: str = " "):
+    sys.stdout.write("\n".join(sep.join(map(str, row)) for row in matrix) + "\n")
 
 
 def print_grid(matrix: Sequence[Sequence[int]]) -> None:
