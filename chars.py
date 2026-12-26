@@ -87,3 +87,7 @@ def strip_matched(s1: str, s2: str) -> str:
 
     return s1[start:end]
 
+
+def hamming_distance(s1: str, s2: str):
+    "ハミング距離(hamming distance)"
+    return sum(c1 != c2 for c1, c2 in zip(s1, s2))
