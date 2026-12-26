@@ -1,4 +1,5 @@
 import sys
+from collections.abc import Sequence
 from typing import Any, Literal, overload
 
 input = sys.stdin.readline
@@ -95,3 +96,13 @@ def print_list(l: list[Any]):
 
 def print_matrix(matrix: list[list[Any]]):
     sys.stdout.write("\n".join(" ".join(map(str, row)) for row in matrix) + "\n")
+
+
+def print_grid(matrix: Sequence[Sequence[int]]) -> None:
+    """0/1からなる行列を、1を'#'、0を'.'として1行ずつ出力する。
+
+    Args:
+        matrix: 0または1を要素に持つ行列。
+    """
+    for row in matrix:
+        print("".join("#" if bit else "." for bit in row))
